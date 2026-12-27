@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>曾暐婷 | 個人履歷表</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn-print {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-print:hover {
+      opacity: 0.9;
+    }
+
+    /* 主內容區 */
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* 個人簡介卡片 */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .student-id {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin-left: 0.4rem;
+      font-size: 0.92rem;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      max-width: 720px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .contact-list a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* 各區塊卡片 */
+    section.card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--text-main);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .section-title span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* 學經歷列表 */
+    .sub-heading {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 1rem 0 0.75rem;
+    }
+
+    .timeline-item {
+      border-left: 3px solid var(--primary);
+      padding-left: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-header h4 {
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .timeline-item p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* 網格卡片 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .mini-card h3 {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .mini-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* 標籤 */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+    }
+
+    .tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .tag-gray {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    /* 頁尾 */
+    footer {
+      max-width: 960px;
+      margin: 2rem auto 3rem;
+      padding: 0 1.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin-left: 0.5rem;
+    }
+
+    /* 列印 / 匯出 PDF 最佳化 */
+    @media print {
+      header, footer a {
+        display: none;
+      }
+      body {
+        background: #fff;
+      }
+      main {
+        margin: 0;
+        padding: 0;
+      }
+      .hero, section.card {
+        border: none;
+        box-shadow: none;
+        padding: 1rem 0;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">曾暐婷 | Wei-Ting Tseng</a>
+      <nav class="nav-links">
+        <a href="#about">關於我</a>
+        <a href="#experience">學經歷</a>
+        <a href="#projects">學習與實作</a>
+        <a href="#courses">修習課程</a>
+        <a href="#skills">基礎技能</a>
+        <button class="btn-print" onclick="window.print()">列印 / 匯出 PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 個人簡介 -->
+    <section class="hero">
+      <div class="badge">Student Profile · 個人履歷</div>
+      <h1>曾暐婷 (Wei-Ting Tseng)</h1>
+      <p class="subtitle">
+        亞洲大學 經營管理學系
+        <span class="student-id">學號：114031052</span>
+      </p>
+      <p class="hero-desc">
+        目前就讀於亞洲大學經營管理學系，平時有在經營自己的私人網拍賣場，對數位行銷與 AI 工具在日常商業上的應用充滿興趣。
+      </p>
+      <div class="contact-list">
+        <span>📍 台灣・台中市 (Taichung, Taiwan)</span>
+        <span>✉️ <a href="mailto:wt.xxxx@example.com">wt.xxxx@example.com</a></span>
+        <span>💻 <a href="https://github.com/yit230288-glitch" target="_blank" rel="noopener">github.com/yit230288-glitch</a></span>
+      </div>
+    </section>
+
+    <!-- 關於我 -->
+    <section id="about" class="card">
+      <h2 class="section-title">關於我 <span>About</span></h2>
+      <p>
+        我是亞洲大學經營管理學系的學生，性格細心、喜歡動手嘗試新事物。除了課業學習外，平時有在經營<strong>私人網路拍賣</strong>，從選品、拍照修圖、撰寫商品文案到回覆買家訊息都親自處理。在接觸管理課程與基礎 AI 工具後，也開始嘗試用 AI 協助整理文案與規劃內容，希望能把課堂知識運用在實際的網拍經營與未來的職涯中。
+      </p>
+    </section>
+
+    <!-- 學經歷 -->
+    <section id="experience" class="card">
+      <h2 class="section-title">學經歷 <span>Experience &amp; Education</span></h2>
+
+      <h3 class="sub-heading">實務經歷 (Experience)</h3>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <h4>個人網路拍賣｜賣場經營</h4>
+          <span class="timeline-date">進行中</span>
+        </div>
+        <p>獨立經營私人網拍賣場，負責商品上架、文案撰寫、價格規劃、訂單處理與基本客服溝通，累積電商營運與顧客服務的實戰經驗。</p>
+      </div>
+
+      <h3 class="sub-heading">學歷 (Education)</h3>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <h4>亞洲大學 經營管理學系｜在學中</h4>
+          <span class="timeline-date">學號：114031052</span>
+        </div>
+        <p>修習管理學、數位行銷、商業軟體應用及 AI 基礎相關課程，建立商業思維與資訊工具運用能力。</p>
+      </div>
+    </section>
+
+    <!-- 學習與實作 -->
+    <section id="projects" class="card">
+      <h2 class="section-title">學習與實作成果 <span>Projects &amp; Practice</span></h2>
+      <div class="grid">
+        <div class="mini-card">
+          <h3>網拍商品文案與 AI 輔助</h3>
+          <p>嘗試運用生成式 AI 工具協助發想商品標題、特色說明與社群貼文草稿，提升上架與整理文案的效率。</p>
+        </div>
+        <div class="mini-card">
+          <h3>個人雲端履歷網頁建置</h3>
+          <p>學習 Git 與 GitHub 基本概念，透過 GitHub Pages 發布個人靜態履歷網頁，並落實個人隱私保護原則。</p>
+        </div>
+        <div class="mini-card">
+          <h3>基礎商業資料整理</h3>
+          <p>使用試算表工具記錄網拍進銷存與基本成本，練習以簡單的表格與圖表檢視經營狀況。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 修習課程 -->
+    <section id="courses" class="card">
+      <h2 class="section-title">相關修習課程 <span>Courses</span></h2>
+      <div class="grid">
+        <div class="mini-card">
+          <h3>商業軟體與智慧應用</h3>
+          <p>Business Software and Smart Applications</p>
+          <div class="tags">
+            <span class="tag">實作</span>
+            <span class="tag tag-gray">AI 工具</span>
+          </div>
+        </div>
+        <div class="mini-card">
+          <h3>管理學基礎</h3>
+          <p>Introduction to Management</p>
+          <div class="tags">
+            <span class="tag">經管核心</span>
+          </div>
+        </div>
+        <div class="mini-card">
+          <h3>數位內容行銷</h3>
+          <p>Digital Content Marketing</p>
+          <div class="tags">
+            <span class="tag">行銷應用</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 基礎技能 -->
+    <section id="skills" class="card">
+      <h2 class="section-title">基礎技能 <span>Skills</span></h2>
+      <div class="grid">
+        <div class="mini-card">
+          <h3>AI 與資訊工具</h3>
+          <div class="tags">
+            <span class="tag">生成式 AI 輔助文案</span>
+            <span class="tag">GitHub 網頁發布</span>
+            <span class="tag">基礎 HTML</span>
+          </div>
+        </div>
+        <div class="mini-card">
+          <h3>經營與電商實務</h3>
+          <div class="tags">
+            <span class="tag">網拍賣場營運</span>
+            <span class="tag">商品上架與文案</span>
+            <span class="tag">基本客服溝通</span>
+          </div>
+        </div>
+        <div class="mini-card">
+          <h3>文書與資料處理</h3>
+          <div class="tags">
+            <span class="tag">Word / 文件排版</span>
+            <span class="tag">Excel 基礎表格</span>
+            <span class="tag">PowerPoint 簡報</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 曾暐婷 (Wei-Ting Tseng). Built for GitHub Pages.
+    <a href="#">回到頂端</a>
+  </footer>
+
+</body>
+</html>
